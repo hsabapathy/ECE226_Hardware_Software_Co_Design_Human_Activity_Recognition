@@ -1,8 +1,4 @@
 """PyTorch MLP on UCI HAR 561 features: 561 -> 64 -> 32 -> 6.
-
-Optional PCA front end:  --pca 32  gives  561 -(PCA)-> 32 -> 64 -> 32 -> 6.
-The standardize+PCA step is one affine map saved to har_pca{K}_proj.npz
-(W: (K, 561), b: (K,)) so it can run outside the network (e.g. on the CPU).
 """
 import argparse
 import copy
@@ -18,7 +14,6 @@ ROOT = Path(__file__).resolve().parent
 
 
 def build_model(in_features: int = 561) -> nn.Sequential:
-    # No softmax layer: nn.CrossEntropyLoss applies log-softmax itself.
     return nn.Sequential(
         nn.Linear(in_features, 64), nn.ReLU(),
         nn.Linear(64, 32), nn.ReLU(),
@@ -44,7 +39,7 @@ def train(pca=None, seed=0, epochs=50, batch=64, lr=1e-3, patience=8, verbose=Tr
     torch.manual_seed(seed)
     train_dl, val_dl, test_dl, info = get_dataloaders(batch_size=batch, seed=seed,
                                                       pca_components=pca, whiten=whiten)
-    model = build_model(info["num_features"])  # CPU: tiny model, MPS overhead not worth it
+    model = build_model(info["num_features"])  
     loss_fn = nn.CrossEntropyLoss()
     opt = torch.optim.Adam(model.parameters(), lr=lr)
 
@@ -114,3 +109,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+s

@@ -1,12 +1,7 @@
-"""UCI HAR 561-feature data as PyTorch DataLoaders, standardized.
-
-    from har_torch import get_dataloaders
-    train_dl, val_dl, test_dl, info = get_dataloaders(batch_size=64)
-
+"""dataset: UCI HAR 561-feature data
 Batches are (x, y): x float32 (B, 561), y int64 (B,) class indices 0..5,
-which is what nn.CrossEntropyLoss expects (no one-hot needed).
-Mean/std come from the training portion only (after the val split is
-removed) and are applied to val and test, so nothing leaks into scaling.
+Mean/std come from the training portion (after the val split is
+removed) and are applied to val and test
 """
 from pathlib import Path
 
@@ -23,20 +18,14 @@ ACTIVITY_LABELS = [
 
 def _load_split(split: str, data_dir: Path):
     X = np.loadtxt(data_dir / split / f"X_{split}.txt", dtype=np.float32)
-    y = np.loadtxt(data_dir / split / f"y_{split}.txt", dtype=np.int64) - 1  # 1..6 -> 0..5
+    y = np.loadtxt(data_dir / split / f"y_{split}.txt", dtype=np.int64) - 1  
     assert X.shape == (y.shape[0], 561)
     return X, y
 
 
 def fit_pca(Z: np.ndarray, k: int, whiten: bool = True):
-    """PCA on already-standardized data Z (N, D) via SVD.
-
-    Returns components (k, D), per-component scale (k,), explained-variance
-    ratio (k,). Projection is  p = (Z @ components.T) / scale ; with
-    whiten=True each output has unit variance on the fitting data, which
-    keeps fixed-point ranges similar across components.
-    """
-    Zc = Z - Z.mean(axis=0)  # ~0 already, but keep PCA exact
+    #PCA on Z (N, D) via SVD
+    Zc = Z - Z.mean(axis=0)  
     _, S, Vt = np.linalg.svd(Zc, full_matrices=False)
     var = S ** 2 / (len(Z) - 1)
     comps = Vt[:k].astype(np.float32)
@@ -49,20 +38,15 @@ def get_dataloaders(batch_size: int = 64, val_frac: float = 0.1, seed: int = 0,
                     pca_components: int = None, whiten: bool = True):
     """Return train_dl, val_dl (None if val_frac == 0), test_dl, info dict.
 
-    info has 'mean', 'std' (float32 numpy, shape (561,)), 'labels',
-    'num_features' and 'num_classes'.
-
     With pca_components=k, features are standardized then projected onto the
-    top-k principal components (fit on the training portion only), so
-    batches are (B, k). The whole preprocessing is then one affine map of
-    the raw 561 features, stored in info as 'proj_W' (k, 561) and
-    'proj_b' (k,):  x_k = proj_W @ x_raw + proj_b.
-    Also in info: 'pca_components', 'pca_scale', 'explained_variance_ratio'.
+    top-k principal components, so batches are (B, k). The preprocessing is then 
+    one affine map of the raw 561 features, stored in info as 'proj_W' (k, 561) and
+    'proj_b' (k,)
     """
     X_train, y_train = _load_split("train", data_dir)
     X_test, y_test = _load_split("test", data_dir)
 
-    # Random, seeded train/val split before computing scaling stats
+    # Random, seeded train/val split 
     rng = np.random.default_rng(seed)
     idx = rng.permutation(len(X_train))
     n_val = int(round(val_frac * len(X_train)))
@@ -75,13 +59,13 @@ def get_dataloaders(batch_size: int = 64, val_frac: float = 0.1, seed: int = 0,
     info = dict(mean=mean, std=std, labels=ACTIVITY_LABELS,
                 num_features=561, num_classes=len(ACTIVITY_LABELS))
 
-    # Every preprocessing path is an affine map x -> W x + b of the raw features
+    #every preprcessing path is an affine map x -> W x + b of the raw features
     W = np.diag(1.0 / (std + eps)).astype(np.float32)
     b = (-mean / (std + eps)).astype(np.float32)
     if pca_components:
         comps, scale, evr = fit_pca((X_tr - mean) / (std + eps), pca_components, whiten)
-        P = comps / scale[:, None]           # (k, 561)
-        W, b = P @ W, P @ b                  # fold standardization into the projection
+        P = comps / scale[:, None]           #(k, 561)
+        W, b = P @ W, P @ b                 
         info.update(num_features=pca_components, pca_components=comps, pca_scale=scale,
                     explained_variance_ratio=evr)
     info.update(proj_W=W.astype(np.float32), proj_b=b.astype(np.float32))
