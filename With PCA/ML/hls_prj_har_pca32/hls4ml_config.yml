@@ -1,0 +1,691 @@
+Backend: Vitis
+ClockPeriod: 10
+ClockUncertainty: 27%
+HLSConfig:
+  LayerName:
+    _0:
+      Precision:
+        accum: auto
+        bias: auto
+        result: auto
+        weight: auto
+      ReuseFactor: 16
+      Trace: false
+    _1:
+      Precision:
+        result: auto
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 1
+      TableSize: 1024
+      Trace: false
+    _2:
+      Precision:
+        accum: auto
+        bias: auto
+        result: auto
+        weight: auto
+      ReuseFactor: 16
+      Trace: false
+    _3:
+      Precision:
+        result: auto
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 1
+      TableSize: 1024
+      Trace: false
+    _4:
+      Precision:
+        accum: auto
+        bias: auto
+        result: auto
+        weight: auto
+      ReuseFactor: 16
+      Trace: false
+    input_1:
+      Precision:
+        result: auto
+      Trace: false
+  Model:
+    BramFactor: 1000000000
+    ChannelsLastConversion: full
+    Precision:
+      default: ap_fixed<16,6>
+    ReuseFactor: 1
+    Strategy: Resource
+    TraceOutput: false
+    TransposeOutputs: false
+IOType: io_parallel
+InputData: tb_input.npy
+InputShape: !!python/tuple
+- 32
+InputShapes:
+  input_1:
+  - 32
+OutputDir: hls_prj_har_pca32
+OutputPredictions: tb_output.npy
+OutputShapes:
+  layer6_out:
+  - 6
+Part: xczu3eg-sfvc784-2-e
+ProjectName: myproject
+PytorchModel: !!python/object:torch.nn.modules.container.Sequential
+  _backward_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  _backward_pre_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  _buffers: {}
+  _forward_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  _forward_hooks_always_called: !!python/object/apply:collections.OrderedDict
+  - []
+  _forward_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+  - []
+  _forward_pre_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  _forward_pre_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+  - []
+  _is_full_backward_hook: null
+  _load_state_dict_post_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  _load_state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  _modules:
+    '0': !!python/object:torch.nn.modules.linear.Linear
+      _backward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _backward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _buffers: {}
+      _forward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_always_called: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _is_full_backward_hook: null
+      _load_state_dict_post_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _load_state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _modules: {}
+      _non_persistent_buffers_set: !!set {}
+      _parameters:
+        bias: !!python/object/apply:torch._utils._rebuild_parameter
+        - !!python/object/apply:torch._utils._rebuild_tensor_v2
+          - !!python/object/apply:torch.storage._load_from_bytes
+            - !!binary |
+              gAKKCmz8nEb5IGqoUBkugAJN6QMugAJ9cQAoWBAAAABwcm90b2NvbF92ZXJzaW9ucQFN6QNYDQAA
+              AGxpdHRsZV9lbmRpYW5xAohYCgAAAHR5cGVfc2l6ZXNxA31xBChYBQAAAHNob3J0cQVLAlgDAAAA
+              aW50cQZLBFgEAAAAbG9uZ3EHSwR1dS6AAihYBwAAAHN0b3JhZ2VxAGN0b3JjaApGbG9hdFN0b3Jh
+              Z2UKcQFYCgAAADQ2ODI4NDgzNTJxAlgDAAAAY3B1cQNLQE50cQRRLoACXXEAWAoAAAA0NjgyODQ4
+              MzUycQFhLkAAAAAAAAAA8OUHPiuv77yda4c9Yr5GPos/kT6+qgU+JZZTPSJBkz7eq4A+JI2APhd9
+              5z0HeS0+EFKYPpWR0z6IGwI+2g8aPmPsXD5qkug+Z5sXvMSXtT1OzYa9wgsdPQlf+T187VI+4PyN
+              PaO7tj62zqo++ZBhPW1uLT4p6NA9WnRzPtagwz2XbQM+rk8HPqoQUDzrz9g+4Z4KPuJQaj4vl0o+
+              JKSTPsZ1rLsLVRM+UDCGPBrFrjsbjVs+TlJQvYIWGT6vOxE+GVJgPjsKcj4s+EY99/TNPmGb/byb
+              c4I+xXQ1Prr6Uj0mDqo+EOuSPh4vmD412/Q9WI+gPkoNpT6dxGs+HewqPQ==
+          - 0
+          - !!python/tuple
+            - 64
+          - !!python/tuple
+            - 1
+          - false
+          - !!python/object/apply:collections.OrderedDict
+            - []
+        - true
+        - !!python/object/apply:collections.OrderedDict
+          - []
+        weight: !!python/object/apply:torch._utils._rebuild_parameter
+        - !!python/object/apply:torch._utils._rebuild_tensor_v2
+          - !!python/object/apply:torch.storage._load_from_bytes
+            - !!binary |
+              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
+          - 0
+          - !!python/tuple
+            - 64
+            - 32
+          - !!python/tuple
+            - 32
+            - 1
+          - false
+          - !!python/object/apply:collections.OrderedDict
+            - []
+        - true
+        - !!python/object/apply:collections.OrderedDict
+          - []
+      _state_dict_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      in_features: 32
+      out_features: 64
+      training: false
+    '1': !!python/object:torch.nn.modules.activation.ReLU
+      _backward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _backward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _buffers: {}
+      _forward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_always_called: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _is_full_backward_hook: null
+      _load_state_dict_post_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _load_state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _modules: {}
+      _non_persistent_buffers_set: !!set {}
+      _parameters: {}
+      _state_dict_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      inplace: false
+      training: false
+    '2': !!python/object:torch.nn.modules.linear.Linear
+      _backward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _backward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _buffers: {}
+      _forward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_always_called: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _is_full_backward_hook: null
+      _load_state_dict_post_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _load_state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _modules: {}
+      _non_persistent_buffers_set: !!set {}
+      _parameters:
+        bias: !!python/object/apply:torch._utils._rebuild_parameter
+        - !!python/object/apply:torch._utils._rebuild_tensor_v2
+          - !!python/object/apply:torch.storage._load_from_bytes
+            - !!binary |
+              gAKKCmz8nEb5IGqoUBkugAJN6QMugAJ9cQAoWBAAAABwcm90b2NvbF92ZXJzaW9ucQFN6QNYDQAA
+              AGxpdHRsZV9lbmRpYW5xAohYCgAAAHR5cGVfc2l6ZXNxA31xBChYBQAAAHNob3J0cQVLAlgDAAAA
+              aW50cQZLBFgEAAAAbG9uZ3EHSwR1dS6AAihYBwAAAHN0b3JhZ2VxAGN0b3JjaApGbG9hdFN0b3Jh
+              Z2UKcQFYCgAAADQ2ODI4MTAyNDBxAlgDAAAAY3B1cQNLIE50cQRRLoACXXEAWAoAAAA0NjgyODEw
+              MjQwcQFhLiAAAAAAAAAAmcjRvaVRBj7cQK49jdngvCk/hz6YIWQ+xgjPPbHpeD1J/AI9BiLzPVcS
+              /j2ZS9q9pB8BPrLpCj2eC+M9RZS/PRAc9j36jQE+KNBePlcpGz70cpw9/OICPs2xK7wcExQ+bzlm
+              vfLPr7xfyIQ+vQK/vJD7OT4W36q7UjtEPvmrTD4=
+          - 0
+          - !!python/tuple
+            - 32
+          - !!python/tuple
+            - 1
+          - false
+          - !!python/object/apply:collections.OrderedDict
+            - []
+        - true
+        - !!python/object/apply:collections.OrderedDict
+          - []
+        weight: !!python/object/apply:torch._utils._rebuild_parameter
+        - !!python/object/apply:torch._utils._rebuild_tensor_v2
+          - !!python/object/apply:torch.storage._load_from_bytes
+            - !!binary |
+              gAKKCmz8nEb5IGqoUBkugAJN6QMugAJ9cQAoWBAAAABwcm90b2NvbF92ZXJzaW9ucQFN6QNYDQAA
+              AGxpdHRsZV9lbmRpYW5xAohYCgAAAHR5cGVfc2l6ZXNxA31xBChYBQAAAHNob3J0cQVLAlgDAAAA
+              aW50cQZLBFgEAAAAbG9uZ3EHSwR1dS6AAihYBwAAAHN0b3JhZ2VxAGN0b3JjaApGbG9hdFN0b3Jh
+              Z2UKcQFYCgAAADQ2ODI4MTU1MDRxAlgDAAAAY3B1cQNNAAhOdHEEUS6AAl1xAFgKAAAANDY4Mjgx
+              NTUwNHEBYS4ACAAAAAAAAFm4OrwvPaM+fO8ivpYh2b2GMeu8hERaPsgjjD6V77O7jf0CPmaKeT7X
+              lRE9vQaEPhQ9173lYyW9cpnvugFhLz4IYug9fuJLvZahtD3sdLA997uuPXxEiz41xRs+AUluPsdZ
+              mD4vAX++X0ItPlC2BD7yo9q9rRYrPSPyAj5gUAK9DPcsvVvmF777XFM+90soPeD8Cz7EuyA+T75K
+              vQa8Hz608pc+xi4mPs6sI7s36Oe9WqISPiSZ6Tv1LQK+j7o5PlfvOD4K1Ms9zgt6PZeAr7zofXY9
+              69Q+PQTB9bzMUKy9EMbcvR5eYT62+Yu+7lg7vHRXFj4197e9rN4EvmIBrD7gy2E+E3jYvfRVRrwB
+              VHK+55HaPXkwWbwoEci8dpELPemhPr708oA+qsb5PRIin7pDKVC9qSdMPh9SzzzLhEI+AdGHPASm
+              yb0j7Io9Bb2IPdmGj72HiAq+LQXsPbFKbz1OgqE8utx+vkhWvD4bl0k+jODMPf+BO73+1FG+xYfM
+              uS6f0T2zHMG9IeytPaZN0zzBGKE8B2rZPR1YZz7gxzs+5DdrPrDB2T3eyLq87loSPtQoLD6fH/K9
+              MJtYvcTbLz7U81A+qLqwPU5U8T0Alm2+lyKWPhZpPL6Q3BU+PyKFPosZh76+JE6+F/6avTfIdj51
+              maw+P5T3PNxoAr4Jw9W9t90Evo1Hkr0PeIu96mhmPZDfHz5W65s+LiMZvsSe1L2rsWM8OPHuvDtU
+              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
+          - 0
+          - !!python/tuple
+            - 32
+            - 64
+          - !!python/tuple
+            - 64
+            - 1
+          - false
+          - !!python/object/apply:collections.OrderedDict
+            - []
+        - true
+        - !!python/object/apply:collections.OrderedDict
+          - []
+      _state_dict_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      in_features: 64
+      out_features: 32
+      training: false
+    '3': !!python/object:torch.nn.modules.activation.ReLU
+      _backward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _backward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _buffers: {}
+      _forward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_always_called: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _is_full_backward_hook: null
+      _load_state_dict_post_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _load_state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _modules: {}
+      _non_persistent_buffers_set: !!set {}
+      _parameters: {}
+      _state_dict_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      inplace: false
+      training: false
+    '4': !!python/object:torch.nn.modules.linear.Linear
+      _backward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _backward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _buffers: {}
+      _forward_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_always_called: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _forward_pre_hooks_with_kwargs: !!python/object/apply:collections.OrderedDict
+      - []
+      _is_full_backward_hook: null
+      _load_state_dict_post_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _load_state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _modules: {}
+      _non_persistent_buffers_set: !!set {}
+      _parameters:
+        bias: !!python/object/apply:torch._utils._rebuild_parameter
+        - !!python/object/apply:torch._utils._rebuild_tensor_v2
+          - !!python/object/apply:torch.storage._load_from_bytes
+            - !!binary |
+              gAKKCmz8nEb5IGqoUBkugAJN6QMugAJ9cQAoWBAAAABwcm90b2NvbF92ZXJzaW9ucQFN6QNYDQAA
+              AGxpdHRsZV9lbmRpYW5xAohYCgAAAHR5cGVfc2l6ZXNxA31xBChYBQAAAHNob3J0cQVLAlgDAAAA
+              aW50cQZLBFgEAAAAbG9uZ3EHSwR1dS6AAihYBwAAAHN0b3JhZ2VxAGN0b3JjaApGbG9hdFN0b3Jh
+              Z2UKcQFYCgAAADQ2ODI2MzExMDRxAlgDAAAAY3B1cQNLBk50cQRRLoACXXEAWAoAAAA0NjgyNjMx
+              MTA0cQFhLgYAAAAAAAAAEXhQPLkjZ74dn2G+8bMqPSdvtjz58iu+
+          - 0
+          - !!python/tuple
+            - 6
+          - !!python/tuple
+            - 1
+          - false
+          - !!python/object/apply:collections.OrderedDict
+            - []
+        - true
+        - !!python/object/apply:collections.OrderedDict
+          - []
+        weight: !!python/object/apply:torch._utils._rebuild_parameter
+        - !!python/object/apply:torch._utils._rebuild_tensor_v2
+          - !!python/object/apply:torch.storage._load_from_bytes
+            - !!binary |
+              gAKKCmz8nEb5IGqoUBkugAJN6QMugAJ9cQAoWBAAAABwcm90b2NvbF92ZXJzaW9ucQFN6QNYDQAA
+              AGxpdHRsZV9lbmRpYW5xAohYCgAAAHR5cGVfc2l6ZXNxA31xBChYBQAAAHNob3J0cQVLAlgDAAAA
+              aW50cQZLBFgEAAAAbG9uZ3EHSwR1dS6AAihYBwAAAHN0b3JhZ2VxAGN0b3JjaApGbG9hdFN0b3Jh
+              Z2UKcQFYCgAAADQ2ODI3OTYzMDRxAlgDAAAAY3B1cQNLwE50cQRRLoACXXEAWAoAAAA0NjgyNzk2
+              MzA0cQFhLsAAAAAAAAAAiIhbvOENoz6PxAC/AmXlvrTdmL6jjmI+ohRzPVA47L6v07k+gP4evsyI
+              oL4euZY8NF89vjY6Aj7q134+Yg+JvhKSxj2hf5Y+wAugvnSBW75Ot8q+4vi8vlNnib56sUg+JklR
+              vnihsD1unBI+OD6EPg5ClL5oBdc+pFjWvvIoq77VUVM+e1qUPsrTrD5IrMM+79azvj53Bj4OfbW+
+              PXMEPlnTkj6uPU49ER7MvtLafr4pooO+j2vBPVTUj77c/7a+75VZvtrjBj6/Nl4+jFSEPmOWXT6p
+              V9o+KC+ivpM4hD2Oljs+oPeAPja3Er4GMJu+LdHVvskp0L47vem9eOTqvZhLlj4sUo2+Nq7/PcKR
+              tT113du+EOoCv4yQHT5npVs+70E9vucjLj6iauO+V19FPv1ndz5nzSQ+HzyRvJ2Pkz7QUV89ZOkp
+              PuNM1b45Ybq+i5AKv49Wu75eycQ+QuEjPdOtDz3rnes8vrPzvtOXuj2TNYg+bWELvPvwoDxKbwU+
+              USIMvzujNb64cCQ+MJGPvh8vXT50bzo+hM73PVE2cz7Vtdm+Vca8Pk23cT4uKQK9pj05PdO3/74B
+              KNW9HaGvvRP9UT0e6ey+KpGFPWxAibs/rcY+eUiJvhPO6T3+vMO7HOD5vsCLdr6sBpU+ZxXZPFbo
+              0D0B9PW9a28kvhDMkj6517q8q18DPsK04j3yDTO+DeKMPvBCaD6XJK0+BGWavoFbzr0zori+ldYi
+              PpcTVz3eqO6+xpoGPvOksT7YSZw+uUYBv+cgRj5Fsgg+05/yvlRmEr43x2K98nQiPo2Xqr5GorS+
+              HHGxvvDD1T1O/cq+C6+APSAzjr6ScAE+pxQiPueNgL76Ci6+trhCPsyqhz6CtO6+6ZWtvrTKAr81
+              TE++aJ9uvqX2jr72N6U+v6BZvTT/pT6uGGK+AjqIvnReyDwxDDA+6fOIvlpM9r7FqLc+k2P+Pdmp
+              vL7t/7e+N+nAvjET+r0tSrc+h4CAPuC/Fj4r3TI+zJLgPU2zoj7ZndK+
+          - 0
+          - !!python/tuple
+            - 6
+            - 32
+          - !!python/tuple
+            - 32
+            - 1
+          - false
+          - !!python/object/apply:collections.OrderedDict
+            - []
+        - true
+        - !!python/object/apply:collections.OrderedDict
+          - []
+      _state_dict_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      _state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+      - []
+      in_features: 32
+      out_features: 6
+      training: false
+  _non_persistent_buffers_set: !!set {}
+  _parameters: {}
+  _state_dict_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  _state_dict_pre_hooks: !!python/object/apply:collections.OrderedDict
+  - []
+  training: false
+Stamp: d8c63da0
+Version: 1.0.0
+WriterConfig:
+  Namespace: null
+  TBOutputStream: both
+  WriteEmulationConstants: false
+  WriteTar: false
+  WriteWeightsTxt: true
