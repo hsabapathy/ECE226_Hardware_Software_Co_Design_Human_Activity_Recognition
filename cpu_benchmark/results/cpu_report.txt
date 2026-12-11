@@ -1,0 +1,45 @@
+cpu: Apple M4, 10 cores
+numpy float32, 1 thread, median of 10000 calls (batch 1) or 200 calls (full batch of 2947)
+
+accuracy full: 94.37 %
+accuracy pca: 89.79 %
+
+pytorch batch 1 latency, full: 23.04 us
+pytorch batch 1 latency, pca: 18.17 us
+
+idle power: 0.123 W
+
+full, batch 1
+  time: 8.584 us
+  busy power: 1.345 W
+  power above idle: 1.222 W
+  energy (busy): 11.549 uJ
+  energy (above idle): 10.492 uJ
+
+pca, batch 1
+  time: 6.583 us
+  busy power: 1.48 W
+  power above idle: 1.357 W
+  energy (busy): 9.741 uJ
+  energy (above idle): 8.93 uJ
+
+pca + projection, batch 1
+  time: 10.458 us
+  busy power: 1.219 W
+  power above idle: 1.096 W
+  energy (busy): 12.746 uJ
+  energy (above idle): 11.458 uJ
+
+full, full batch (per sample)
+  time: 0.256 us
+  busy power: 1.919 W
+  power above idle: 1.796 W
+  energy (busy): 0.492 uJ
+  energy (above idle): 0.461 uJ
+
+pca + projection, full batch (per sample)
+  time: 0.242 us
+  busy power: 1.743 W
+  power above idle: 1.62 W
+  energy (busy): 0.422 uJ
+  energy (above idle): 0.392 uJ
