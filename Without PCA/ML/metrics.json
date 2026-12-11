@@ -1,0 +1,59 @@
+{
+  "model": "561-64-32-6 MLP, no PCA",
+  "params": 38246,
+  "seed": 0,
+  "val_accuracy": 0.9877551020408163,
+  "test_accuracy": 0.9436715303698676,
+  "weights_identical_to_original": true,
+  "per_class": {
+    "WALKING": {
+      "precision": 0.947265625,
+      "recall": 0.9778225806451613,
+      "f1-score": 0.9623015873015873,
+      "support": 496.0
+    },
+    "WALKING_UPSTAIRS": {
+      "precision": 0.9313929313929314,
+      "recall": 0.9511677282377919,
+      "f1-score": 0.9411764705882353,
+      "support": 471.0
+    },
+    "WALKING_DOWNSTAIRS": {
+      "precision": 0.9824120603015075,
+      "recall": 0.930952380952381,
+      "f1-score": 0.9559902200488998,
+      "support": 420.0
+    },
+    "SITTING": {
+      "precision": 0.9365750528541226,
+      "recall": 0.9022403258655805,
+      "f1-score": 0.9190871369294605,
+      "support": 491.0
+    },
+    "STANDING": {
+      "precision": 0.8789473684210526,
+      "recall": 0.9417293233082706,
+      "f1-score": 0.9092558983666061,
+      "support": 532.0
+    },
+    "LAYING": {
+      "precision": 1.0,
+      "recall": 0.9553072625698324,
+      "f1-score": 0.9771428571428571,
+      "support": 537.0
+    },
+    "accuracy": 0.9436715303698676,
+    "macro avg": {
+      "precision": 0.9460988396616025,
+      "recall": 0.9432032669298364,
+      "f1-score": 0.9441590283962743,
+      "support": 2947.0
+    },
+    "weighted avg": {
+      "precision": 0.9452328595059647,
+      "recall": 0.9436715303698676,
+      "f1-score": 0.943954270043535,
+      "support": 2947.0
+    }
+  }
+}

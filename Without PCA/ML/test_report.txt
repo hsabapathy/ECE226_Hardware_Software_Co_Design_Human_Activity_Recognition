@@ -1,0 +1,31 @@
+UCI HAR MLP without PCA: 561 -> 64 -> 32 -> 6 (float32 PyTorch)
+Parameters: 38,246   Seed: 0   Optimizer: Adam lr=1e-3, batch 64
+Train/val/test samples: 6617 / 735 / 2947
+
+Validation accuracy: 0.9878
+Test accuracy:       0.9437
+
+Per-class results on the test set
+                    precision    recall  f1-score   support
+
+           WALKING     0.9473    0.9778    0.9623       496
+  WALKING_UPSTAIRS     0.9314    0.9512    0.9412       471
+WALKING_DOWNSTAIRS     0.9824    0.9310    0.9560       420
+           SITTING     0.9366    0.9022    0.9191       491
+          STANDING     0.8789    0.9417    0.9093       532
+            LAYING     1.0000    0.9553    0.9771       537
+
+          accuracy                         0.9437      2947
+         macro avg     0.9461    0.9432    0.9442      2947
+      weighted avg     0.9452    0.9437    0.9440      2947
+
+Confusion matrix (rows = true, columns = predicted)
+                    WALKING WALKING_ WALKING_  SITTING STANDING   LAYING
+WALKING                 485        8        3        0        0        0
+WALKING_UPSTAIRS         19      448        4        0        0        0
+WALKING_DOWNSTAIRS        7       22      391        0        0        0
+SITTING                   0        3        0      443       45        0
+STANDING                  1        0        0       30      501        0
+LAYING                    0        0        0        0       24      513
+
+Retrained weights identical to the original har_mlp_torch.pt used for HLS: True

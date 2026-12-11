@@ -1,0 +1,40 @@
+Sequential(
+  (0): Linear(in_features=561, out_features=64, bias=True)
+  (1): ReLU()
+  (2): Linear(in_features=64, out_features=32, bias=True)
+  (3): ReLU()
+  (4): Linear(in_features=32, out_features=6, bias=True)
+)
+params: 38246
+epoch  1  train loss 0.6042 acc 0.7833  val loss 0.2231 acc 0.9197
+epoch  2  train loss 0.1693 acc 0.9411  val loss 0.1144 acc 0.9551
+epoch  3  train loss 0.0928 acc 0.9686  val loss 0.1055 acc 0.9524
+epoch  4  train loss 0.0790 acc 0.9695  val loss 0.0658 acc 0.9741
+epoch  5  train loss 0.0614 acc 0.9767  val loss 0.0634 acc 0.9701
+epoch  6  train loss 0.0619 acc 0.9773  val loss 0.0627 acc 0.9714
+epoch  7  train loss 0.0462 acc 0.9831  val loss 0.0887 acc 0.9701
+epoch  8  train loss 0.0671 acc 0.9767  val loss 0.0660 acc 0.9728
+epoch  9  train loss 0.0402 acc 0.9849  val loss 0.0523 acc 0.9810
+epoch 10  train loss 0.0384 acc 0.9870  val loss 0.0495 acc 0.9823
+epoch 11  train loss 0.0350 acc 0.9873  val loss 0.0449 acc 0.9823
+epoch 12  train loss 0.0367 acc 0.9853  val loss 0.0536 acc 0.9837
+epoch 13  train loss 0.0320 acc 0.9879  val loss 0.0474 acc 0.9810
+epoch 14  train loss 0.0267 acc 0.9915  val loss 0.0672 acc 0.9782
+epoch 15  train loss 0.0257 acc 0.9914  val loss 0.0676 acc 0.9810
+epoch 16  train loss 0.0305 acc 0.9878  val loss 0.0424 acc 0.9850
+epoch 17  train loss 0.0204 acc 0.9924  val loss 0.0499 acc 0.9796
+epoch 18  train loss 0.0166 acc 0.9944  val loss 0.0461 acc 0.9823
+epoch 19  train loss 0.0159 acc 0.9950  val loss 0.0403 acc 0.9878
+epoch 20  train loss 0.0187 acc 0.9934  val loss 0.0495 acc 0.9864
+epoch 21  train loss 0.0125 acc 0.9970  val loss 0.0527 acc 0.9837
+epoch 22  train loss 0.0139 acc 0.9959  val loss 0.0466 acc 0.9837
+epoch 23  train loss 0.0116 acc 0.9959  val loss 0.0461 acc 0.9850
+epoch 24  train loss 0.0107 acc 0.9968  val loss 0.0447 acc 0.9864
+epoch 25  train loss 0.0139 acc 0.9949  val loss 0.0513 acc 0.9823
+epoch 26  train loss 0.0102 acc 0.9971  val loss 0.0499 acc 0.9810
+epoch 27  train loss 0.0103 acc 0.9965  val loss 0.0466 acc 0.9837
+early stopping at epoch 27
+
+best val acc 0.9878 at epoch 19
+Test accuracy (float32 PyTorch MLP): 0.9437  (loss 0.2181)
+saved /Users/AshitaSingh/Documents/ECE226_Project/without PCA ML run/har_mlp_torch.pt
