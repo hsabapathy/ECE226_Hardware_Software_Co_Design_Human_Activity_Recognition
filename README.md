@@ -118,7 +118,7 @@ Synthesize the generated RTL out of context in Vivado with a 10 ns clock, then r
 ### 6. CPU benchmark
 
 ```bash
-sudo powermetrics --samplers cpu_power -i 1000 > cpu_benchmark/results/power_log.txt
+sudo powermetrics --samplers cpu_power -i 1000
 python cpu_benchmark/scripts/cpu_power_report.py
 ```
 
