@@ -1,6 +1,4 @@
 """Test accuracy vs number of PCA inputs, averaged over several seeds.
-
-Run:  python pca_sweep.py [--ks 0 64 32 16 8] [--seeds 5]     (0 = no PCA, all 561)
 """
 import argparse
 
