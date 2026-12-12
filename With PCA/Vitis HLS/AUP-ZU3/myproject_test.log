@@ -1,0 +1,6 @@
+Processing input 0
+Predictions
+-5.9706 -4.3319 -2.89871 2.22462 6.28649 -8.80802 
+Quantized predictions
+-5.95317 -4.33205 -2.90177 2.19682 6.25385 -8.77275 
+INFO: Saved inference results to file: tb_data/csim_results.log
