@@ -123,3 +123,6 @@ python cpu_benchmark/scripts/cpu_power_report.py
 ```
 
 The script measures batch-1 and full-batch latency, records 15 s idle and 20 s of inference per configuration, and writes `cpu_benchmark/results/cpu_report.txt`.
+
+## Note:
+We used an Claude AI to help with the formatting of this README file.
