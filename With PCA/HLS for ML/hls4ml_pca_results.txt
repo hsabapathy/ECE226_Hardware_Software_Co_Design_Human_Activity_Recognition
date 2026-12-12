@@ -1,0 +1,6 @@
+model: pca-32
+test samples: 2947
+precision: ap_fixed<16,6>
+pytorch float32 accuracy: 89.79 %
+hls4ml 16-bit accuracy: 89.75 %
+same prediction as pytorch: 99.97 %
