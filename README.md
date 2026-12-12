@@ -18,7 +18,7 @@ The PCA keeps 82.5 % of the variance and shrinks the network about 9×. The PCA 
 
 ## Dataset
 
-[UCI Human Activity Recognition Using Smartphones](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones): 30 subjects wearing a waist-mounted smartphone, with 561 time- and frequency-domain features per 2.56 s window.
+[UCI Human Activity Recognition Using Smartphones](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones): 30 subjects wearing a waist-mounted smartphone, with 561 time-domain and frequency-domain features per 2.56 s window.
 
 - **Classes (6):** walking, walking upstairs, walking downstairs, sitting, standing, laying
 - **Split:** 7,352 training windows and 2,947 test windows, with subjects kept separate. We hold out 10 % of the training set (735 windows, seed 0) for validation and early stopping.
