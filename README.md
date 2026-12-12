@@ -12,7 +12,6 @@ We built two versions:
 | 1st-layer multiplications | 35,904 | 2,048 |
 | Reuse factors (per layer) | 187 / 64 / 32 | 16 / 16 / 16 |
 | Test accuracy (float32) | **94.37 %** | **89.79 %** |
-| Test accuracy (16-bit fixed point) | 94.40 % | 89.75 % |
 
 The PCA keeps 82.5 % of the variance and shrinks the network about 9×. The PCA step is one affine map, `x_pca = W @ x_raw + b`, that also folds in the standardization. The CPU runs it, and the FPGA only sees the 32 components.
 
