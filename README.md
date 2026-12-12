@@ -95,13 +95,17 @@ Each script compares the accuracy of the hls4ml model with PyTorch on the test s
 
 ### 4. Synthesize with Vitis HLS
 
-Each board folder under `Vitis HLS/` has a Makefile:
+Each board folder under `Vitis HLS/` has a Makefile and the scripts which are used by the Makefile are present under `Vitis HLS/` and `scripts/`:
 
 ```bash
 cd "With PCA/Vitis HLS/Pynq"
-make report TARGET=pynq                   
+make test
+make HLS
+make report                   
 
 cd "../AUP-ZU3"
+make test
+make HLS
 make report TARGET=zu3                 
 ```
 
